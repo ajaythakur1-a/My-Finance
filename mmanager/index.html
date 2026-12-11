@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Expense Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>My<span>Finance</span></h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#transactions">Transactions</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#budget">Budget</a>
+                
+            </nav>
+
+            <p class="sidebar-footer">
+                Personal Finance Manager
+            </p>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your personal finance manager.</p>
+                </div>
+
+                <div class="profile">My Account</div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Expense</p>
+                    <h2 id="totalExpense">₹0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Available Balance</p>
+                    <h2 id="balance">₹0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- Charts -->
+            <section class="charts-grid" id="analytics">
+
+                <div class="card">
+                    <h3>Expense Overview</h3>
+
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Income vs Expense</h3>
+
+                    <div class="chart-container">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Budget -->
+            <section class="card" id="budget">
+
+                <h3>Monthly Budget</h3>
+
+                <input
+                    type="number"
+                    id="budgetInput"
+                    min="0"
+                    placeholder="Enter monthly budget"
+                >
+
+                <button type="button" onclick="saveBudget()">
+                    Save Budget
+                </button>
+
+                <p id="budgetText">Set your monthly budget.</p>
+
+                <div class="progress">
+                    <div class="bar" id="budgetBar"></div>
+                </div>
+
+            </section>
+
+
+            <!-- Add Transaction -->
+            <section class="card">
+
+                <h3>Add Transaction</h3>
+
+                <form id="entryForm">
+
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Amount (₹)"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Description"
+                        maxlength="100"
+                        required
+                    >
+
+                    <select id="category" required>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Education</option>
+                        <option>Room</option>
+                        <option>Shopping</option>
+                        <option>Salary</option>
+                        <option>Exam</option>
+                        <option>Recharge</option>
+                        <option>Other</option>
+                    </select>
+
+                    <input type="date" id="date" required>
+
+                    <button type="submit">
+                        Add Transaction
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Transaction History -->
+            <section class="card" id="transactions">
+
+                <h3>Recent Transactions</h3>
+
+                <div class="toolbar">
+
+                    <input
+                        type="month"
+                        id="monthFilter"
+                        aria-label="Filter by month"
+                    >
+
+                    <button type="button" onclick="clearFilter()">
+                        All Months
+                    </button>
+
+                    <button type="button" onclick="exportCSV()">
+                        Export CSV
+                    </button>
+
+                    <button type="button" onclick="backupJSON()">
+                        Backup JSON
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Details</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chart.js with CDN fallback -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+        onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js'">
+    </script>
+
+    <!-- Application JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
